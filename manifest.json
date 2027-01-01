@@ -1,0 +1,13 @@
+{
+  "name": "PersonalLoot",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/bbauti/PersonalLoot",
+  "description": "Instanced loot for multiplayer: chests, shops, bosses and Sacrifice drops give each player their own, different item. Highly configurable. Adds a magnet that pulls your items. Made mostly with AI.",
+  "dependencies": [
+    "bbepis-BepInExPack-5.4.2122",
+    "RiskofThunder-HookGenPatcher-1.2.9",
+    "RiskofThunder-R2API_Items-1.0.8",
+    "RiskofThunder-R2API_Language-1.1.0",
+    "Rune580-Risk_Of_Options-2.8.6"
+  ]
+}
