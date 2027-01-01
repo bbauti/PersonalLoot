@@ -80,3 +80,7 @@ Everything can be changed in game, under **Settings → Mod Options → Personal
 ## Credits
 
 The magnet is inspired by the one in Starstorm 2, and sending items only to their owner by ArtifactOfParallel. InstancedLoot showed which sources to cover. [How it works](docs/DESIGN.md) lists every mod that was studied.
+
+## License
+
+[MIT](LICENSE). It covers this mod, not the game's own art that appears in the pictures.

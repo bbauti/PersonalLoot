@@ -59,3 +59,7 @@ Equipamiento nuevo. Atrae los objetos propios, los que no son de nadie, los cubo
 Bajá el `.zip` de [Releases](https://github.com/bbauti/PersonalLoot/releases) y, en Gale, elegilo en **Import → ...local mod**. Todos tienen que usar la misma versión.
 
 Necesita BepInExPack, HookGenPatcher, R2API_Items y R2API_Language. Risk_Of_Options es opcional: sin él no hay menú dentro del juego y se configura con el archivo.
+
+## Licencia
+
+[MIT](LICENSE): podés usar, modificar y compartir el mod si conservás el aviso de autoría.

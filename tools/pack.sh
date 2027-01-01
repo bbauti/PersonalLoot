@@ -14,5 +14,5 @@ for page in README.md README.es.md; do
 done
 zip="dist/PersonalLoot-$version.zip"
 rm -f "$zip"
-zip -jq "$zip" manifest.json obj/README.md obj/README.es.md CHANGELOG.md assets/icon.png bin/Release/netstandard2.1/PersonalLoot.dll
+zip -jq "$zip" manifest.json obj/README.md obj/README.es.md CHANGELOG.md LICENSE assets/icon.png bin/Release/netstandard2.1/PersonalLoot.dll
 unzip -l "$zip"
