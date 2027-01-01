@@ -5,6 +5,7 @@
 # LAB_SIZE=1600x900 bigger windows. LAB_SECONDS=3600 longest run. LAB_LAG="100 30 3" ms each way, jitter and % lost.
 # LAB_HOSTS=2 LAB_GUESTS=2 players on each screen. LAB_CFG="[6. Magnet]\nEnabled = false\n" settings file of the guest, or of LAB_CFG_ROLE=host.
 # LAB_ROLES=host starts only that copy. LAB_DLL=dll-old takes the mod and the tests from another folder.
+# LAB_STAGE=golemplains2 always starts there instead of on a random stage.
 # LAB_BEFORE="command" runs first, for example to wake the screen up.
 set -u
 root=~/ror2-test; set_name=$1; size=${LAB_SIZE:-960x540}; export LAB_TESTS=${2:-} LAB_BUS="Z:$root/bus"
@@ -38,7 +39,7 @@ for role in ${LAB_ROLES:-host client}; do
   data="$root/$role/game/Risk of Rain 2_Data"
   sed -i -E 's/^(\xEF\xBB\xBF)?volume_master .*/volume_master 0;/; s/^(intro|splash)_skip .*/\1_skip 0;/; s/^vsync_count .*/vsync_count 0;/; s/^window_mode .*/window_mode Window;/; s/^resolution .*/resolution '"$size"'x100;/; s/^fps_max .*/fps_max 500;/' "$data/Config/config.cfg"
   xauth=$(tr '\0' '\n' < /proc/$(pgrep -u "$USER" plasmashell | head -1)/environ | sed -n 's/^XAUTHORITY=//p')
-  systemd-run --user --quiet --unit="ror2-$role" --collect -p RuntimeMaxSec=${LAB_SECONDS:-900} --working-directory="$root/$role/game" \
+  systemd-run --user --quiet --unit="ror2-$role" --collect -p TimeoutStopSec=8 -p RuntimeMaxSec=${LAB_SECONDS:-900} --working-directory="$root/$role/game" \
     -E DISPLAY=:0 -E XAUTHORITY="$xauth" -E WINEDLLOVERRIDES="winhttp=n,b;winealsa.drv=d;winepulse.drv=d" \
     -E STEAM_COMPAT_DATA_PATH="$root/$role/compat" -E STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam" \
     -E SteamAppId=632360 -E SteamGameId=632360 -E LAB_ROLE=$role "${passed[@]}" \

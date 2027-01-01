@@ -17,7 +17,7 @@ namespace PersonalLoot
     {
         public const string Guid = "bbauti.PersonalLoot";
         public const string Name = "PersonalLoot";
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.1";
 
         private void Awake()
         {

@@ -1,6 +1,6 @@
 {
   "name": "PersonalLoot",
-  "version_number": "0.1.0",
+  "version_number": "0.1.1",
   "website_url": "https://github.com/bbauti/PersonalLoot",
   "description": "Instanced loot for multiplayer: chests, shops, bosses and Sacrifice drops give each player their own, different item. Highly configurable. Adds a magnet that pulls your items. Made mostly with AI.",
   "dependencies": [

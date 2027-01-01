@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>PersonalLoot</AssemblyName>
     <RootNamespace>PersonalLoot</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <PathMap>$(MSBuildProjectDirectory)=PersonalLoot</PathMap>
     <!-- The same source always gives the same file, whatever the commit. -->

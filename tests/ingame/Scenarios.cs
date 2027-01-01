@@ -62,21 +62,75 @@ namespace PersonalLootLab
             yield return Lab.Ask("rules");
             Check("rules: the same on both games", here == Lab.Reply, $"host {here}, guest {Lab.Reply}");
             PickupIndex magnet = PickupCatalog.FindPickupIndex(EquipmentCatalog.FindEquipmentIndex("PersonalLootMagnet"));
-            PickupIndex other = PickupCatalog.FindPickupIndex(RoR2Content.Equipment.Saw.equipmentIndex);
-            Run run = Run.instance;
             foreach (bool on in new[] { false, true })
             {
                 Magnet.Enabled.Value = on;
-                run.OnRuleBookUpdated(run.networkRuleBookComponent);
-                run.BuildDropTable();
-                PickupTransmutationManager.RebuildAvailablePickupGroups(run);
-                bool[] places =
-                {
-                    run.IsPickupAvailable(magnet), run.availableEquipmentDropList.Contains(magnet), PickupTransmutationManager.GetAvailableGroupFromPickupIndex(other).Contains(magnet),
-                    EquipmentCatalog.enigmaEquipmentList.Contains(magnet.equipmentIndex), EquipmentCatalog.randomTriggerEquipmentList.Contains(magnet.equipmentIndex)
-                };
-                Check($"rules: magnet {(on ? "on" : "off")}", places.All(p => p == on), string.Join(" ", places));
+                NewRules();
+                Check($"rules: magnet {(on ? "on" : "off")}", Places(magnet).All(p => p == on), string.Join(" ", Places(magnet)));
             }
+        }
+
+        private static void NewRules()
+        {
+            Run run = Run.instance;
+            run.OnRuleBookUpdated(run.networkRuleBookComponent);
+            run.BuildDropTable();
+            PickupTransmutationManager.RebuildAvailablePickupGroups(run);
+        }
+
+        /// <summary>Everywhere a piece of equipment can come from.</summary>
+        private static bool[] Places(PickupIndex equipment) => new[]
+        {
+            Run.instance.IsPickupAvailable(equipment), Run.instance.availableEquipmentDropList.Contains(equipment),
+            PickupTransmutationManager.GetAvailableGroupFromPickupIndex(PickupCatalog.FindPickupIndex(RoR2Content.Equipment.Saw.equipmentIndex)).Contains(equipment),
+            EquipmentCatalog.enigmaEquipmentList.Contains(equipment.equipmentIndex), EquipmentCatalog.randomTriggerEquipmentList.Contains(equipment.equipmentIndex)
+        };
+
+        /// <summary>Only with Starstorm 2 installed: which of the two magnets can drop, and what theirs does to personal items.</summary>
+        private IEnumerator Starstorm()
+        {
+            EquipmentDef simple = EquipmentCatalog.equipmentDefs.FirstOrDefault(e => e.nameToken == "SS2_EQUIP_MAGNET_NAME");
+            Check("starstorm: its magnet is in the catalog", simple);
+            if (!simple)
+            {
+                yield break;
+            }
+            PickupIndex ours = PickupCatalog.FindPickupIndex(EquipmentCatalog.FindEquipmentIndex("PersonalLootMagnet"));
+            PickupIndex theirs = PickupCatalog.FindPickupIndex(simple.equipmentIndex);
+            Check("starstorm: replaced since the start of the run", Places(ours).All(p => p) && !Places(theirs).Any(p => p), $"ours {string.Join(" ", Places(ours))}, theirs {string.Join(" ", Places(theirs))}");
+            foreach ((bool on, bool replace) in new[] { (true, false), (false, true), (false, false), (true, true) })
+            {
+                Magnet.Enabled.Value = on;
+                Magnet.ReplaceStarstorm.Value = replace;
+                NewRules();
+                bool drops = !(on && replace);
+                Check($"starstorm: magnet {(on ? "on" : "off")}, replace {(replace ? "on" : "off")}", Places(ours).All(p => p == on) && Places(theirs).All(p => p == drops), $"ours {string.Join(" ", Places(ours))}, theirs {string.Join(" ", Places(theirs))}");
+            }
+            Check("starstorm: in the random lists only once", EquipmentCatalog.randomTriggerEquipmentList.Distinct().Count() == EquipmentCatalog.randomTriggerEquipmentList.Count && EquipmentCatalog.enigmaEquipmentList.Distinct().Count() == EquipmentCatalog.enigmaEquipmentList.Count);
+
+            // The reason to replace it. Written down and not checked, as it is the other mod's.
+            Vector3 away = Away(25f);
+            var guests = Enumerable.Range(0, 5).Select(i => Drop(Pickup("ItemIndex.Hoof"), away + Vector3.right * i * 2f, guest)).ToArray();
+            var hosts = Enumerable.Range(0, 3).Select(i => Drop(Pickup("ItemIndex.Hoof"), away + Vector3.left * (i + 1) * 2f, host)).ToArray();
+            yield return new WaitForSeconds(2f);
+            Vector3[] before = guests.Select(p => p.transform.position).ToArray();
+            host.master.inventory.SetEquipmentIndex(simple.equipmentIndex, false);
+            yield return new WaitForSeconds(0.2f);
+            yield return Charged(host);
+            host.master.GetBody().equipmentSlot.ExecuteIfReady();
+            yield return new WaitForSeconds(5f);
+            for (int i = 0; i < guests.Length; i++)
+            {
+                if (!guests[i])
+                {
+                    Lab.Say($"  starstorm's own magnet, used by the host: item {i} of the guest was taken");
+                    continue;
+                }
+                yield return Lab.Ask("where " + guests[i].netId);
+                Vector3 now = guests[i].transform.position;
+                Lab.Say($"  starstorm's own magnet, used by the host: item {i} of the guest moved {Vector3.Distance(before[i], now):0.0} m, and the guest sees it {(Lab.Reply == "missing" ? "nowhere" : Vector3.Distance(Guest.Parse(Lab.Reply), now).ToString("0.0") + " m away from there")}");
+            }
+            host.master.inventory.SetEquipmentIndex(EquipmentIndex.None, false);
         }
 
         /// <summary>Nothing under the circle where items would stop: they can't be left to fall off the map.</summary>
@@ -528,7 +582,7 @@ namespace PersonalLootLab
             yield return Clear();
 
             EquipmentIndex magnet = EquipmentCatalog.FindEquipmentIndex("PersonalLootMagnet");
-            Vector3 far = Ground(spot + Vector3.forward * 20f) + Vector3.up;
+            Vector3 far = Away(20f);
             GenericPickupController theirs = Drop(Pickup("ItemIndex.Hoof"), far, guest), mine = Drop(Pickup("ItemIndex.Hoof"), far, host);
             yield return new WaitForSeconds(2f);
             Vector3 stays = mine.transform.position;
@@ -1133,7 +1187,7 @@ namespace PersonalLootLab
             // The last player's magnet, on the guest's machine.
             PlayerCharacterMasterController last = all.Last(p => !Players.IsLocal(p.netId));
             last.master.inventory.SetEquipmentIndex(EquipmentCatalog.FindEquipmentIndex("PersonalLootMagnet"), false);
-            Vector3 away = Ground(spot + Vector3.forward * 20f) + Vector3.up;
+            Vector3 away = Away(20f);
             var items = all.Select((p, i) => Drop(Pickup("ItemIndex.Hoof"), away + Vector3.right * i, p)).ToArray();
             yield return new WaitForSeconds(2f);
             Vector3[] before = items.Select(i => i.transform.position).ToArray();

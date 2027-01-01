@@ -52,7 +52,7 @@ namespace PersonalLootLab
             {
                 ["prefabs"] = Prefabs, ["chest"] = Chest, ["command"] = Command, ["potential"] = Potential, ["shop"] = Shop, ["eachchest"] = EachChest,
                 ["sacrifice"] = Sacrifice, ["boss"] = Boss, ["shrine"] = Shrine, ["targets"] = Targets, ["magnet"] = MagnetPull, ["waves"] = Waves, ["dead"] = Dead, ["deaditems"] = DeadItems, ["book"] = Book, ["slopes"] = Slopes, ["broken"] = Broken, ["bare"] = Bare, ["photo"] = Photo, ["three"] = Three, ["openables"] = Openables, ["unhooked"] = () => Array.Empty<object>().GetEnumerator(), ["amount"] = AmountOnStage,
-                ["swap"] = Swap, ["rules"] = Rules, ["ledge"] = Ledge, ["ping"] = Ping, ["focus"] = Focus, ["matrix"] = Matrix, ["rolls"] = Rolls, ["gear"] = Gear, ["rejoin"] = Rejoin, ["tour"] = Tour, ["delusion"] = Delusion, ["recycle"] = Recycle, ["mimic"] = Mimic, ["again"] = Again, ["save"] = Save, ["crowd"] = Crowd, ["events"] = Events, ["tower"] = Tower, ["off"] = Off, ["config"] = Config,
+                ["swap"] = Swap, ["rules"] = Rules, ["starstorm"] = Starstorm, ["ledge"] = Ledge, ["ping"] = Ping, ["focus"] = Focus, ["matrix"] = Matrix, ["rolls"] = Rolls, ["gear"] = Gear, ["rejoin"] = Rejoin, ["tour"] = Tour, ["delusion"] = Delusion, ["recycle"] = Recycle, ["mimic"] = Mimic, ["again"] = Again, ["save"] = Save, ["crowd"] = Crowd, ["events"] = Events, ["tower"] = Tower, ["off"] = Off, ["config"] = Config,
                 ["perf"] = Perf, ["leave"] = Leave, ["census"] = Census, ["idle"] = () => Measure("idle", null, 0)
             };
             string wanted = Environment.GetEnvironmentVariable("LAB_TESTS");
@@ -122,6 +122,13 @@ namespace PersonalLootLab
         {
             return Enumerable.Range(0, 72).Select(i => Ground(from + Quaternion.Euler(0f, i * 30f, 0f) * Vector3.forward * (12f + i / 12 * 3f)))
                 .OrderBy(p => Enumerable.Range(0, 12).Max(i => Mathf.Abs(Ground(p + Quaternion.Euler(0f, i * 60f, 0f) * Vector3.forward * (i < 6 ? 4f : 8f)).y - p.y)) + Mathf.Abs(p.y - from.y) * 0.2f).First();
+        }
+
+        /// <summary>Solid ground that far from the middle, with room for a row of items. Some stages have nothing on one side.</summary>
+        private Vector3 Away(float distance)
+        {
+            return Enumerable.Range(0, 24).Select(i => Ground(spot + Quaternion.Euler(0f, i * 15f, 0f) * Vector3.forward * distance))
+                .OrderBy(p => new[] { -6f, -3f, 0f, 3f, 6f, 8f }.Max(x => Mathf.Abs(Ground(p + Vector3.right * x).y - spot.y))).First() + Vector3.up;
         }
 
         private static IEnumerator Clear()
@@ -653,7 +660,7 @@ namespace PersonalLootLab
             guest.master.inventory.SetEquipmentIndex(magnet, false);
             // The Recycler's cooldown, if it was used before.
             yield return Charged(guest);
-            Vector3 away = Ground(spot + Vector3.forward * 25f) + Vector3.up;
+            Vector3 away = Away(25f);
             Vector3 centre = guest.master.GetBody().corePosition;
             LootOwner.Spawning = guest;
             var theirs = Enumerable.Range(0, 5).Select(i => Drop(away + Vector3.right * i * 2f)).ToArray();

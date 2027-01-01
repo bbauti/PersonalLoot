@@ -156,6 +156,10 @@ namespace PersonalLootLab
                 RoR2.Console.instance.SubmitCmd(null, "language en");
                 Run.cvRunSceneOverride.SetString("golemplains");
             }
+            if (Env("LAB_STAGE", "") != "")
+            {
+                Run.cvRunSceneOverride.SetString(Env("LAB_STAGE", ""));
+            }
             Say("signed in as " + LocalUserManager.GetFirstLocalUser().userProfile.name);
             RoR2Application.isInLocalMultiPlayer = LocalUserManager.readOnlyLocalUsersList.Count > 1;
             yield return Until("title screen", () => SceneManager.GetActiveScene().name == "title", 60f);

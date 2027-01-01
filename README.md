@@ -29,6 +29,8 @@ Each player buys once, with their own money. It closes only for the one who boug
 
 A new equipment that pulls your items from up to 150 m away, along with command cubes and potentials. It never touches the items of other players.
 
+With Starstorm 2 installed, it takes the place of its Simple Magnet.
+
 ![Items flying towards the player](docs/images/magnet.gif)
 
 ![The magnet as equipment, while playing](docs/images/magnet-hud.jpg)
@@ -48,7 +50,7 @@ Everything can be changed in game, under **Settings → Mod Options → Personal
 | Multiplayer Sacrifice drops | 0 % | The same, for Sacrifice. |
 | One boss reward each | On | Off: every boss drop gives an item to each player. |
 | Sources | See below | `Default`, `Vanilla`, `OnePays` or `EachPays` for each kind of chest. |
-| Magnet | On | Radius, cooldown, speed, stop distance and what it pulls. |
+| Magnet | On | Radius, cooldown, speed, stop distance, what it pulls and whether it replaces the one from Starstorm 2. |
 
 **Personal by default:** small (also when they turn out to be a mimic), large, cloaked, legendary, category and adaptive chests, Shrines of Chance, multishops, lunar pods, void cradles and potentials, scavenger bags, Sacrifice and bosses.
 
@@ -61,13 +63,14 @@ Everything can be changed in game, under **Settings → Mod Options → Personal
 - **Quality:** its chests count as the normal ones, and everybody gets the same quality tier.
 - **Chests from other mods:** add their name to `Extra chests`. With `Debug log` on, the log shows the name of every chest that is opened.
 - **ShareSuite:** turn off its item sharing, `OverridePlayerScaling` and `SacrificeFixEnabled`: the last two also reduce the loot. With its shared money, every `EachPays` purchase comes out of the common fund.
+- **Starstorm 2:** its Simple Magnet doesn't drop while ours can, because it also pulls the items of the other players. To have both, turn off `Replace Starstorm 2 magnet`. Nothing else in Starstorm 2 changes.
 - **Other instanced or shared loot mods:** use only one.
 - **Also tested with:** ProperSave, DropInMultiplayer, TooManyFriends, BiggerBazaar, Sacrifice Tweaks, MoreSacrificeInteractables, QoLChests and LookingGlass.
 
 ## Known limits
 
 - On adaptive chests, Shrines of Chance and scavenger bags, `EachPays` works like `OnePays`.
-- This is the first version. It was tested on one PC with two to four players, on every stage, in Eclipse and the Simulacrum, with simulated lag, leaving and coming back. It has not been tested over the internet or with more than four players. If something breaks, please [open an issue](https://github.com/bbauti/PersonalLoot/issues) with your `LogOutput.log`.
+- It was tested on one PC with two to four players, on every stage, in Eclipse and the Simulacrum, with simulated lag, leaving and coming back. It has not been tested over the internet or with more than four players. If something breaks, please [open an issue](https://github.com/bbauti/PersonalLoot/issues) with your `LogOutput.log`.
 
 ## For developers
 

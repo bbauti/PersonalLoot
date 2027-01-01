@@ -58,8 +58,21 @@ bash play.sh full sacrifice,boss        # the whole profile
 - The names of the tests are in `RunAll`, in [Tests.cs](../tests/ingame/Tests.cs). The variables that change a run (players, lag, settings) are at the top of [play.sh](../tests/ingame/play.sh).
 - `queue.sh` plays a list of runs and keeps the results of each one. `install.py` makes a profile from Thunderstore zips, to test exactly what the mod asks for.
 - Don't skip the splash screen (`splash_skip 1`): Quality is left without its resources and its chests drop nothing, with or without this mod.
-- `deaditems` and `slopes` change the stage.
+- `deaditems` and `slopes` change the stage. `starstorm` needs Starstorm 2 in the profile.
 - A new equipment keeps the cooldown of the previous one: the tests wait for it with `Charged`.
+
+### Results of 0.1.1
+
+Only the magnet changed, so only what touches it was played again.
+
+| Run | Pass / fail |
+| --- | --- |
+| Magnet, rules and chests, with Starstorm 2 0.6.51 | 30 / 0 |
+| Magnet and rules on another stage, with Starstorm 2 | 21 / 0 |
+| Magnet, rules, ledges and equipment drones, without other mods | 22 / 0 |
+| Magnet, rules, chests and shops, with a large mod pack | 30 / 0 |
+
+The Simple Magnet of Starstorm 2, used by the host with replacing turned off, pulled the items of the guest too. The guest saw them up to 13.7 m away from where they really were.
 
 ### Results of 0.1.0
 

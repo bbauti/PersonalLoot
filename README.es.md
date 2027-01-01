@@ -46,6 +46,8 @@ Para sumar un cofre de otro mod, escribí su nombre en `Extra chests`. Con `Debu
 
 Equipamiento nuevo. Atrae los objetos propios, los que no son de nadie, los cubos de Comando y los potenciales. Se deja configurar el radio (150 m), la recarga (20 s), la velocidad, la duración, a qué distancia se detienen (8 m) y qué atrae.
 
+Si está instalado Starstorm 2, su imán (Simple Magnet) deja de salir y aparece este en su lugar, porque el suyo también arrastra los objetos de los demás. Para tener los dos, apagá `Replace Starstorm 2 magnet`. De Starstorm 2 no cambia nada más.
+
 ## Para tener en cuenta
 
 - En cofres adaptables, santuarios del azar y bolsas de carroñero, `EachPays` funciona como `OnePays`.

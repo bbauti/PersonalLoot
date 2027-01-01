@@ -49,7 +49,7 @@ Starstorm 2 is GPLv3. This magnet was written from the behaviour, without copyin
 - it includes command cubes and void potentials;
 - it searches once, when activated, and only moves items while it pulls.
 
-Not done: limiting the magnet of Starstorm 2 itself, which on the host would also move the items of other players.
+With Starstorm 2 installed, its magnet stops dropping while this one can. It pulls every item that each machine has, in a circle divided by how many there are: the host has everybody's and the clients only their own, so the same item would end up in different places. It is taken out of the run on the host, and the lobby's list of rules, which has to be the same on every machine, doesn't change.
 
 ## Performance
 

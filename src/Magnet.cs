@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;
 using R2API;
@@ -20,10 +21,12 @@ namespace PersonalLoot
         public static ConfigEntry<float> StopDistance;
         public static ConfigEntry<bool> PullShared;
         public static ConfigEntry<bool> PullChoices;
+        public static ConfigEntry<bool> ReplaceStarstorm;
 
         private const string Token = "PERSONALLOOT_MAGNET_";
 
         private static EquipmentDef def;
+        private static bool replaced;
 
         public static void Bind(ConfigFile config)
         {
@@ -37,6 +40,8 @@ namespace PersonalLoot
                 "Items stop this many metres away, in a circle around you. 0 = right on top of you, so they are picked up.", new AcceptableValueRange<float>(0f, 20f)));
             PullShared = config.Bind(section, "Pull shared items", true, "Also pull items that don't belong to anybody.");
             PullChoices = config.Bind(section, "Pull command cubes and potentials", true, "Also pull command cubes, void potentials and other pick-one drops.");
+            ReplaceStarstorm = config.Bind(section, "Replace Starstorm 2 magnet", true,
+                "While this magnet can drop, the one from Starstorm 2 doesn't: it also moves the items of the other players. Applies from the next run.");
         }
 
         public static void Add()
@@ -61,25 +66,40 @@ namespace PersonalLoot
             def.cooldown = Cooldown.Value;
             AddTexts();
             Cooldown.SettingChanged += (_, __) => def.cooldown = Cooldown.Value;
-            Run.onServerRunSetRuleBookGlobal += (run, _) => Allow(run, Enabled.Value);
+            Run.onServerRunSetRuleBookGlobal += (run, _) =>
+            {
+                Allow(run, def, Enabled.Value);
+                Replace(run, Enabled.Value && ReplaceStarstorm.Value);
+            };
             ItemAPI.Add(new CustomEquipment(def, new ItemDisplayRule[0]));
 
             On.RoR2.EquipmentSlot.PerformEquipmentAction += (orig, self, equipment) =>
                 equipment == def ? !self.equipmentDisabled && Use(self.characterBody) : orig(self, equipment);
         }
 
-        private static void Allow(Run run, bool allowed)
+        private static void Replace(Run run, bool replace)
+        {
+            EquipmentDef starstorms = EquipmentCatalog.equipmentDefs.FirstOrDefault(equipment => equipment.nameToken == "SS2_EQUIP_MAGNET_NAME");
+            if (starstorms && (replace || replaced))
+            {
+                Allow(run, starstorms, !replace);
+                replaced = replace;
+                Log.Output.LogInfo($"The magnet from Starstorm 2 {(replace ? "doesn't drop: this one takes its place" : "drops again")}");
+            }
+        }
+
+        private static void Allow(Run run, EquipmentDef equipment, bool allowed)
         {
             if (!allowed)
             {
-                run.availableEquipment.Remove(def.equipmentIndex);
+                run.availableEquipment.Remove(equipment.equipmentIndex);
             }
             foreach (List<EquipmentIndex> randomUses in new[] { EquipmentCatalog.enigmaEquipmentList, EquipmentCatalog.randomTriggerEquipmentList })
             {
-                randomUses.Remove(def.equipmentIndex);
+                randomUses.Remove(equipment.equipmentIndex);
                 if (allowed)
                 {
-                    randomUses.Add(def.equipmentIndex);
+                    randomUses.Add(equipment.equipmentIndex);
                 }
             }
         }
