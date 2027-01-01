@@ -1,6 +1,6 @@
 # PersonalLoot
 
-A mod for Risk of Rain 2. [Léelo en español](README.es.md).
+A mod for Risk of Rain 2, available on [Thunderstore](https://thunderstore.io/c/riskofrain2/p/bbauti/PersonalLoot/). [Léelo en español](README.es.md).
 
 Every time an item drops in multiplayer, **each player gets their own, different one**. You only see and pick up yours. Playing solo changes nothing.
 
@@ -8,11 +8,7 @@ Every time an item drops in multiplayer, **each player gets their own, different
 
 > **AI disclosure:** the vast majority of this mod, including its code and this page, was made using AI. The pictures are real screenshots of the game.
 
-## Install
-
-Use a mod manager, such as Gale or r2modman. To install a zip from [Releases](https://github.com/bbauti/PersonalLoot/releases), choose **Import → ...local mod** in Gale, or **Settings → Import local mod** in r2modman. Everyone in the lobby needs the mod, in the same version. The host's settings apply to all.
-
-It needs BepInExPack, HookGenPatcher, R2API_Items and R2API_Language. Risk_Of_Options adds the menu inside the game: without it, the mod works the same and is configured with its file.
+Everyone in the lobby needs the mod, in the same version. The host's settings apply to all.
 
 ## What it does
 

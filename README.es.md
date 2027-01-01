@@ -1,12 +1,12 @@
 # PersonalLoot
 
-Un mod para Risk of Rain 2. [Read it in English](README.md), con imágenes.
+Un mod para Risk of Rain 2, disponible en [Thunderstore](https://thunderstore.io/c/riskofrain2/p/bbauti/PersonalLoot/). [Read it in English](README.md), con imágenes.
 
 En multijugador, cada vez que sale un objeto aparece uno distinto para cada jugador. Cada uno ve y agarra solamente el suyo. Jugando solo no cambia nada.
 
-Todos los jugadores necesitan el mod, en la misma versión. Vale la configuración del host.
-
 > **Hecho con IA:** la gran mayor parte de este mod, incluidos el código y esta página, se hizo usando IA.
+
+Todos los jugadores necesitan el mod, en la misma versión. Vale la configuración del host.
 
 ## Cómo viene
 
@@ -53,12 +53,6 @@ Equipamiento nuevo. Atrae los objetos propios, los que no son de nadie, los cubo
 - ShareSuite también puede compartir objetos o ajustar la cantidad de cofres. No lo combines: apagá esas opciones suyas (`…Shared`, `OverridePlayerScaling`, `SacrificeFixEnabled`).
 - `Radius`, `Pull speed` y las demás opciones del imán también son las del host.
 - Está probado en una sola PC con dos a cuatro jugadores. Falta probarlo por internet y con más de cuatro.
-
-## Instalar
-
-Bajá el `.zip` de [Releases](https://github.com/bbauti/PersonalLoot/releases) y, en Gale, elegilo en **Import → ...local mod**. Todos tienen que usar la misma versión.
-
-Necesita BepInExPack, HookGenPatcher, R2API_Items y R2API_Language. Risk_Of_Options es opcional: sin él no hay menú dentro del juego y se configura con el archivo.
 
 ## Licencia
 

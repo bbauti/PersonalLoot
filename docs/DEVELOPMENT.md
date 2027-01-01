@@ -102,4 +102,4 @@ Seen during the tests and not caused by this mod: sometimes a player doesn't res
 1. Change the version in `manifest.json`, `src/Plugin.cs` and `PersonalLoot.csproj`, and write it in `CHANGELOG.md`.
 2. Commit, push and run `bash tools/pack.sh`.
 3. Create the release: `gh release create v<version> dist/PersonalLoot-<version>.zip`. The page on Thunderstore takes its pictures from that tag.
-4. Upload the same zip to Thunderstore. The category **AI Generated** is mandatory.
+4. [Upload](https://thunderstore.io/c/riskofrain2/create/) the same zip to Thunderstore, as the team `bbauti`. The category **AI Generated** is mandatory. Its page only changes with a new version: later edits of the README are not shown there.
